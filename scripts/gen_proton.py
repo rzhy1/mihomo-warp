@@ -29,8 +29,9 @@ def ed25519_to_wg(raw_sk: bytes) -> str:
 
 async def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else "dist"
-    s = Session(appversion="linux-vpn@6.1.2",
-                user_agent="ProtonVPN/6.1.2 (Linux; Ubuntu/26.04)")
+    s = Session(
+    appversion="linux-vpn-gui@6.1.2+x86-64",
+    user_agent="ProtonVPN/6.1.2 (Linux; ubuntu/26.04)")
 
     if not await s.async_authenticate(os.environ["PROTON_USER"],
                                       os.environ["PROTON_PASS"]):
